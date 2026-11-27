@@ -1,0 +1,24 @@
+name: Spark batch verification
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Spark runtime
+        run: docker compose build
+      - name: Exercise transformations, reruns and empty partitions
+        run: docker compose run --rm spark python -m unittest discover -s tests -v
+      - name: Process a real GH Archive hour
+        run: |
+          curl --fail --location --retry 3 https://data.gharchive.org/2015-01-01-15.json.gz -o data/raw/2015-01-01-15.json.gz
+          ./scripts/run_job.sh all --date=2015-01-01
+          docker compose run --rm spark spark-submit --master 'local[2]' scripts/verify_hour.py data/raw/2015-01-01-15.json.gz
+      - name: Preserve sample metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: gharchive-hour-metrics
+          path: data/output/**/*.parquet

@@ -1,0 +1,5 @@
+raw: data/raw
+staging: data/staging
+output: data/output
+top_n: 10
+shuffle_partitions: 8

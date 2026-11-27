@@ -1,0 +1,9 @@
+services:
+  spark:
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    volumes:
+      - ./data:/app/data
+    environment:
+      SPARK_LOCAL_IP: 127.0.0.1
