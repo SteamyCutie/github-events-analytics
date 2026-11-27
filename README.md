@@ -14,6 +14,10 @@ curl -fL --retry 3 https://data.gharchive.org/2015-01-01-15.json.gz -o data/raw/
 
 For a full day, place all 24 files named `YYYY-MM-DD-0.json.gz` through `YYYY-MM-DD-23.json.gz` in `data/raw/`. The log reports how many hours were available. A partial input produces a partial-day total. Adding hours and rerunning `all` replaces that day's results. The date refers to UTC.
 
+### Verified sample
+
+The 15:00 UTC archive on January 1, 2015 contains 11,351 records. The four selected types account for 8,064 events: 5,815 pushes, 1,230 watches, 545 issue events and 474 pull-request events. The [sample Parquet partition](examples/output/event_date=2015-01-01/metrics.parquet) contains the daily volume, hourly breakdown and both leaderboards for this hour. The [Docker verification run](https://github.com/SteamyCutie/github-events-analytics/actions/runs/46032254972) reconciled all four metrics against the archive.
+
 ## Stages
 
 ```bash
